@@ -363,7 +363,7 @@ const Portfolio = () => {
                   <span>haroonhammad300@gmail.com</span>
                 </a>
                 <a
-                  href="tel:+923132566400"
+                  href="tel:+92319-2483747"
                   className="contact-detail"
                 >
                   <Phone className="detail-icon" />
@@ -421,6 +421,7 @@ const Portfolio = () => {
 
 
 export default Portfolio;
+
 
 
 
