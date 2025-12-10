@@ -367,7 +367,7 @@ const Portfolio = () => {
                   className="contact-detail"
                 >
                   <Phone className="detail-icon" />
-                  <span>+92 313 2566400</span>
+                  <span>+92 319-2483747 </span>
                 </a>
                 <div className="contact-detail">
                   <MapPin className="detail-icon" />
@@ -421,6 +421,7 @@ const Portfolio = () => {
 
 
 export default Portfolio;
+
 
 
 
