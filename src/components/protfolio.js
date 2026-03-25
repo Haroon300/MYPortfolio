@@ -55,6 +55,13 @@ const Portfolio = () => {
 
   const projects = [
     {
+      title: 'NEXA',
+      description: 'A Blog site which is use by gestures',
+      tech: ['THREEjs', 'CSS', 'MediaPipe'],
+      github: 'https://github.com/Haroon300/GestureBlog',
+      live: 'https://gesture-blog.vercel.app/'
+    },
+    {
       title: 'ANT',
       description: 'A Social Media website built with React and CROW backend API using C++ featuring user authentication',
       tech: ['React', 'CSS', 'C++', 'Crow'],
