@@ -72,8 +72,7 @@ const Portfolio = () => {
       title: 'F.R.I.D.A.Y',
       description: 'A Home Automation System built using Assembly',
       tech: ['Assembly'],
-      github: 'https://github.com/Haroon300/F.R.I.D.A.Y.git',
-      live: '#'
+      github: 'https://github.com/Haroon300/F.R.I.D.A.Y.git'
     },
     {
       title: 'LexEye_SurveyForm',
