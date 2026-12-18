@@ -19,19 +19,57 @@ const Linkedin = ({ size = 20 }) => (
 
 /* "HH" monogram: two H's sharing the middle stem */
 export const Logo = ({ size = 34 }) => (
-  <svg width={size} height={size} viewBox="0 0 48 48" role="img" aria-label="Haroon Hammad logo" className="logo">
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 64 64"
+    role="img"
+    aria-label="Haroon Hammad logo"
+    className="logo"
+  >
     <defs>
-      <linearGradient id="hh-grad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      {/* Main gradient */}
+      <linearGradient id="hh-grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
         <stop offset="0" stopColor="#7c8cff" />
+        <stop offset="0.5" stopColor="#5b6cff" />
         <stop offset="1" stopColor="#2ee6c5" />
       </linearGradient>
+
+      {/* Soft glow */}
+      <filter id="hh-glow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="2.5" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+
+      {/* Inner highlight gradient */}
+      <linearGradient id="hh-shine" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stopColor="#ffffff" stopOpacity="0.25" />
+        <stop offset="0.6" stopColor="#ffffff" stopOpacity="0" />
+      </linearGradient>
     </defs>
-    <rect width="48" height="48" rx="12" fill="url(#hh-grad)" />
-    <g stroke="#07080d" strokeWidth="4.4" strokeLinecap="round" fill="none">
-      <path d="M13 12V36M24 12V36M35 12V36" />
-      <path d="M13 21H24" />
-      <path d="M24 27H35" />
+
+    {/* Rounded square base */}
+    <rect width="64" height="64" rx="16" fill="url(#hh-grad)" />
+
+    {/* Top shine overlay */}
+    <rect width="64" height="64" rx="16" fill="url(#hh-shine)" />
+
+    {/* Geometric H monogram */}
+    <g filter="url(#hh-glow)">
+      {/* Left vertical bar */}
+      <rect x="17" y="16" width="7" height="32" rx="3.5" fill="#07080d" />
+      {/* Right vertical bar */}
+      <rect x="40" y="16" width="7" height="32" rx="3.5" fill="#07080d" />
+      {/* Crossbar */}
+      <rect x="24" y="28.5" width="16" height="7" rx="3.5" fill="#07080d" />
     </g>
+
+    {/* Accent dot */}
+    <circle cx="48" cy="16" r="3.5" fill="#2ee6c5" />
+    <circle cx="48" cy="16" r="3.5" fill="#ffffff" opacity="0.35" />
   </svg>
 );
 
