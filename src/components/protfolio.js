@@ -408,7 +408,7 @@ const Portfolio = () => {
             <div className="about-grid">
               <Reveal className="about-content">
                 <p>
-                  I&apos;m a front-end developer working as an intern at Coderatory in Karachi. I like turning ideas into
+                  I&apos;m a MERN Stack developer working as an intern at Coderatory in Karachi. I like turning ideas into
                   responsive, user-friendly applications, and I enjoy the experimental side of the web: WebGL, gesture
                   input and 3D.
                 </p>
@@ -424,9 +424,9 @@ const Portfolio = () => {
                 <div onMouseMove={trackSpotlight} className="facts-inner spotlight">
                   <h3 className="facts-title">Quick facts</h3>
                   <ul className="facts-list">
-                    <li><Briefcase size={18} /> Front-End Intern at Coderatory</li>
+                    <li><Briefcase size={18} /> MERN Stack Intern at Coderatory</li>
                     <li><GraduationCap size={18} /> BS Computer Science student</li>
-                    <li><Layers size={18} /> React · Next.js · Node.js</li>
+                    <li><Layers size={18} /> React · Next.js · Express.js · Node.js · MongoDB</li>
                     <li><Sparkles size={18} /> Gesture, 3D and real-time web projects</li>
                   </ul>
                 </div>
