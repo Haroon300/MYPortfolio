@@ -86,7 +86,7 @@ const skillGroups = [
   },
   {
     title: 'Back-End',
-    items: [{ name: 'Node.js' }, { name: 'Crow (C++)' }],
+    items: [{ name: 'Node.js' }, { name: 'Crow (C++)' }, { name: 'Express.js' }, { name: 'MongoDB' }, { name: 'MySQL' }, { name: 'REST APIs' }, { name: 'WebSockets' }, { name: 'Real-time apps' }, { name: 'Python' }],
   },
   {
     title: 'Languages',
