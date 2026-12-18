@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Mail, Phone, MapPin, Code, Briefcase, GraduationCap,
-  ExternalLink, Menu, X, Sun, Moon, ArrowUpRight, Users, Layers, Sparkles
+  ExternalLink, Menu, X, Sun, Moon, ArrowUpRight, Layers, Sparkles
 } from 'lucide-react';
 import './Portfolio.css';
 
@@ -17,6 +17,24 @@ const Linkedin = ({ size = 20 }) => (
   </svg>
 );
 
+/* "HH" monogram: two H's sharing the middle stem */
+export const Logo = ({ size = 34 }) => (
+  <svg width={size} height={size} viewBox="0 0 48 48" role="img" aria-label="Haroon Hammad logo" className="logo">
+    <defs>
+      <linearGradient id="hh-grad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stopColor="#7c8cff" />
+        <stop offset="1" stopColor="#2ee6c5" />
+      </linearGradient>
+    </defs>
+    <rect width="48" height="48" rx="12" fill="url(#hh-grad)" />
+    <g stroke="#07080d" strokeWidth="4.4" strokeLinecap="round" fill="none">
+      <path d="M13 12V36M24 12V36M35 12V36" />
+      <path d="M13 21H24" />
+      <path d="M24 27H35" />
+    </g>
+  </svg>
+);
+
 /* ---------- DATA ---------- */
 
 const NAV = [
@@ -24,7 +42,6 @@ const NAV = [
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
-  { id: 'study-group', label: 'Study Group' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -55,6 +72,25 @@ const skillGroups = [
 
 const projects = [
   {
+    title: 'Everon',
+    description: 'A design and IT studio website covering illustration, comic art, web design and development, 3D printing, and soft toys and fursuits.',
+    tech: ['React', 'CSS'],
+    live: 'https://everon-beta.vercel.app/',
+  },
+  {
+    title: 'StudyTogether',
+    description: 'A free, no-signup group-study app with temporary rooms: shared real-time whiteboard, live chat, research browser, file sharing, synced Pomodoro timer and exportable study notes.',
+    tech: ['Real-time', 'Whiteboard', 'Chat'],
+    live: 'https://study-together-lemon.vercel.app/',
+  },
+  {
+    title: 'LexEye',
+    description: 'A legal-help application. Users describe their problem and LexEye shows how the law can help them.',
+    tech: ['Vite', 'Tailwind', 'Spline'],
+    github: 'https://github.com/Haroon300/LexEye',
+    live: 'https://lexeye.vercel.app/',
+  },
+  {
     title: 'NEXA',
     description: 'A gesture-controlled blog site. Readers navigate and interact using hand gestures tracked through the webcam.',
     tech: ['Three.js', 'CSS', 'MediaPipe'],
@@ -80,28 +116,6 @@ const projects = [
     tech: ['React'],
     github: 'https://github.com/Haroon300/LexEye_SurveyForm.git',
     live: 'https://lex-eye-survey-form.vercel.app/#survey',
-  },
-];
-
-const studyGroupProjects = [
-  {
-    title: 'Everon',
-    role: 'Front-end · React rebuild',
-    description:
-      'A creative studio website (formerly Ayer Studio) rebuilt in React with one component per file. Covers comic art, website design and development, 3D printing, soft toys and furry suits, with a custom cursor and an image gallery.',
-    tech: ['React', 'CSS'],
-    // TODO: add your links once the new Everon site / repo is deployed
-    github: '',
-    live: '',
-  },
-  {
-    title: 'LexEye',
-    role: 'Front-end · Law-tech app',
-    description:
-      'A legal-help application. Users describe their problem and LexEye shows how the law can help them.',
-    tech: ['Vite', 'Tailwind', 'Spline'],
-    github: 'https://github.com/Haroon300/LexEye',
-    live: 'https://lexeye.vercel.app/',
   },
 ];
 
@@ -282,7 +296,7 @@ const Portfolio = () => {
       <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
         <div className="nav-container">
           <button className="brand" onClick={() => scrollToSection('home')} aria-label="Go to top">
-            <span className="brand-mark">H</span>
+            <Logo size={34} />
             <span className="brand-name">Haroon Hammad</span>
           </button>
 
@@ -389,7 +403,7 @@ const Portfolio = () => {
                     <li><Briefcase size={18} /> Front-End Intern at Coderatory</li>
                     <li><GraduationCap size={18} /> BS Computer Science student</li>
                     <li><Layers size={18} /> React · Next.js · Node.js</li>
-                    <li><Users size={18} /> Team projects with my study group</li>
+                    <li><Sparkles size={18} /> Gesture, 3D and real-time web projects</li>
                   </ul>
                 </div>
               </Reveal>
@@ -421,7 +435,7 @@ const Portfolio = () => {
         {/* Projects */}
         <section id="projects" className="section">
           <div className="container">
-            <SectionHeading index="03" title="Featured projects" subtitle="Personal builds, each with code and a live demo where available." />
+            <SectionHeading index="03" title="Featured projects" subtitle="Things I've built, each with a live demo where available." />
             <div className="projects-grid">
               {projects.map((p, i) => (
                 <Reveal key={p.title} delay={(i % 2) * 100}>
@@ -432,31 +446,10 @@ const Portfolio = () => {
           </div>
         </section>
 
-        {/* Study Group Projects */}
-        <section id="study-group" className="section">
-          <div className="container">
-            <SectionHeading
-              index="04"
-              title="Study group projects"
-              subtitle="Collaborative work built together with my study group."
-            />
-            <div className="projects-grid study-grid">
-              {studyGroupProjects.map((p, i) => (
-                <Reveal key={p.title} delay={i * 100}>
-                  <div className="study-wrap">
-                    <span className="study-badge"><Users size={14} /> Study group</span>
-                    <ProjectCard project={p} index={i} showRole />
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* Education */}
         <section id="education" className="section">
           <div className="container">
-            <SectionHeading index="05" title="Education" />
+            <SectionHeading index="04" title="Education" />
             <ol className="timeline">
               {education.map((edu, i) => (
                 <Reveal as="li" key={edu.degree} delay={i * 100} className={`timeline-item ${edu.status.toLowerCase()}`}>
@@ -478,7 +471,7 @@ const Portfolio = () => {
         {/* Contact */}
         <section id="contact" className="section">
           <div className="container">
-            <SectionHeading index="06" title="Get in touch" />
+            <SectionHeading index="05" title="Get in touch" />
             <Reveal className="contact-card">
               <div onMouseMove={trackSpotlight} className="contact-inner spotlight">
                 <div className="contact-copy">
@@ -518,7 +511,7 @@ const Portfolio = () => {
 
       <footer className="footer">
         <div className="container footer-inner">
-          <p>© {new Date().getFullYear()} Haroon Hammad. Built with React.</p>
+          <p className="footer-brand"><Logo size={22} /> © {new Date().getFullYear()} Haroon Hammad. Built with React.</p>
           <button className="to-top" onClick={() => scrollToSection('home')}>
             Back to top <Sparkles size={14} />
           </button>

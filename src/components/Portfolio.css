@@ -291,3 +291,8 @@ main, .footer { position: relative; z-index: 1; }
   .portfolio *, .portfolio *::before, .portfolio *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- LOGO ---------- */
+.logo { display: block; flex-shrink: 0; transition: transform 0.3s ease; }
+.brand:hover .logo { transform: rotate(-6deg) scale(1.06); }
+.footer-brand { display: inline-flex; align-items: center; gap: 10px; } 
