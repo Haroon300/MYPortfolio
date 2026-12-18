@@ -379,7 +379,7 @@ const Portfolio = () => {
               I build fast, polished interfaces for the web.
             </h1>
             <p className="hero-description">
-              Front-End Developer and BS Computer Science student in Karachi. Currently a Front-End Intern at
+              MERN Stack Developer and BS Computer Science student in Karachi. Currently a MERN Stack Intern at
               Coderatory, shipping React projects, from gesture-controlled sites to law-tech apps.
             </p>
             <div className="hero-buttons">
