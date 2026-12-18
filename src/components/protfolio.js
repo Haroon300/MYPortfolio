@@ -22,57 +22,39 @@ export const Logo = ({ size = 34 }) => (
   <svg
     width={size}
     height={size}
-    viewBox="0 0 64 64"
+    viewBox="0 0 48 48"
     role="img"
     aria-label="Haroon Hammad logo"
     className="logo"
   >
     <defs>
-      {/* Main gradient */}
-      <linearGradient id="hh-grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stopColor="#7c8cff" />
-        <stop offset="0.5" stopColor="#5b6cff" />
-        <stop offset="1" stopColor="#2ee6c5" />
+      <linearGradient id="hh-bg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stopColor="#0A192F" />
+        <stop offset="1" stopColor="#112240" />
       </linearGradient>
-
-      {/* Soft glow */}
-      <filter id="hh-glow" x="-20%" y="-20%" width="140%" height="140%">
-        <feGaussianBlur stdDeviation="2.5" result="blur" />
-        <feMerge>
-          <feMergeNode in="blur" />
-          <feMergeNode in="SourceGraphic" />
-        </feMerge>
-      </filter>
-
-      {/* Inner highlight gradient */}
-      <linearGradient id="hh-shine" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stopColor="#ffffff" stopOpacity="0.25" />
-        <stop offset="0.6" stopColor="#ffffff" stopOpacity="0" />
+      <linearGradient id="hh-accent" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stopColor="#64FFDA" />
+        <stop offset="1" stopColor="#2EE6C5" />
       </linearGradient>
     </defs>
 
-    {/* Rounded square base */}
-    <rect width="64" height="64" rx="16" fill="url(#hh-grad)" />
+    {/* Dark rounded square — calm, credible base */}
+    <rect width="48" height="48" rx="11" fill="url(#hh-bg)" />
 
-    {/* Top shine overlay */}
-    <rect width="64" height="64" rx="16" fill="url(#hh-shine)" />
+    {/* Single geometric H mark — built from one continuous shape */}
+    <path
+      d="M14 12V36M34 12V36M14 24H34"
+      stroke="url(#hh-accent)"
+      strokeWidth="4.5"
+      strokeLinecap="round"
+      fill="none"
+    />
 
-    {/* Geometric H monogram */}
-    <g filter="url(#hh-glow)">
-      {/* Left vertical bar */}
-      <rect x="17" y="16" width="7" height="32" rx="3.5" fill="#07080d" />
-      {/* Right vertical bar */}
-      <rect x="40" y="16" width="7" height="32" rx="3.5" fill="#07080d" />
-      {/* Crossbar */}
-      <rect x="24" y="28.5" width="16" height="7" rx="3.5" fill="#07080d" />
-    </g>
-
-    {/* Accent dot */}
-    <circle cx="48" cy="16" r="3.5" fill="#2ee6c5" />
-    <circle cx="48" cy="16" r="3.5" fill="#ffffff" opacity="0.35" />
+    {/* One memorable twist: small signal dot at the intersection */}
+    <circle cx="24" cy="24" r="3" fill="#64FFDA" />
+    <circle cx="24" cy="24" r="3" fill="#0A192F" opacity="0.55" />
   </svg>
 );
-
 /* ---------- DATA ---------- */
 
 const NAV = [
