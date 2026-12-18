@@ -22,37 +22,41 @@ export const Logo = ({ size = 34 }) => (
   <svg
     width={size}
     height={size}
-    viewBox="0 0 48 48"
+    viewBox="0 0 64 64"
     role="img"
     aria-label="Haroon Hammad logo"
     className="logo"
   >
     <defs>
-      <linearGradient id="hh-bg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stopColor="#0A192F" />
-        <stop offset="1" stopColor="#112240" />
-      </linearGradient>
-      <linearGradient id="hh-accent" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stopColor="#64FFDA" />
+      <linearGradient
+        id="hh-disc-grad"
+        x1="8"
+        y1="8"
+        x2="56"
+        y2="56"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop offset="0" stopColor="#8B9CFF" />
+        <stop offset="0.55" stopColor="#6C7CFF" />
         <stop offset="1" stopColor="#2EE6C5" />
       </linearGradient>
     </defs>
 
-    {/* Dark rounded square — calm, credible base */}
-    <rect width="48" height="48" rx="11" fill="url(#hh-bg)" />
+    {/* Bright gradient disc — pichle dark tile ka ulta */}
+    <circle cx="32" cy="32" r="30" fill="url(#hh-disc-grad)" />
 
-    {/* Single geometric H mark — built from one continuous shape */}
+    {/* H — stems equal, crossbar left se right upar uthta hai */}
+    <g fill="#0B1120">
+      <rect x="18" y="15" width="8" height="34" rx="4" />
+      <rect x="38" y="15" width="8" height="34" rx="4" />
+    </g>
+
     <path
-      d="M14 12V36M34 12V36M14 24H34"
-      stroke="url(#hh-accent)"
-      strokeWidth="4.5"
+      d="M26 39L38 25"
+      stroke="#0B1120"
+      strokeWidth="8"
       strokeLinecap="round"
-      fill="none"
     />
-
-    {/* One memorable twist: small signal dot at the intersection */}
-    <circle cx="24" cy="24" r="3" fill="#64FFDA" />
-    <circle cx="24" cy="24" r="3" fill="#0A192F" opacity="0.55" />
   </svg>
 );
 /* ---------- DATA ---------- */
